@@ -84,3 +84,21 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 @media(max-width:900px){.scheme-app .gis-survey-page .gis-workspace-layout{grid-template-columns:minmax(0,1fr);gap:10px}.scheme-app .gis-survey-page .gis-sidebar{position:relative;top:auto;max-height:none}.scheme-app .gis-survey-page .gis-sidebar-town,.scheme-app .gis-survey-page .gis-sidebar-label{display:none}.scheme-app .gis-survey-page .gis-sidebar-nav,.scheme-app .gis-survey-page .gis-sidebar-group{display:flex;gap:4px;overflow-x:auto}.scheme-app .gis-survey-page .gis-sidebar-link{flex:0 0 auto;width:auto;white-space:nowrap}.scheme-app .gis-survey-page .gis-sidebar-arrow,.scheme-app .gis-survey-page .gis-sidebar-tip{display:none}}
 @media(max-width:640px){:root{font-size:15px}.scheme-app .scheme-navbar>div:first-child{min-height:60px;padding-inline:10px;flex-wrap:wrap}.scheme-app .scheme-navbar nav{gap:4px;flex-wrap:wrap}.scheme-app .scheme-navbar nav button,.scheme-app .scheme-navbar nav a{padding:7px 8px;font-size:11px}.scheme-app .scheme-navbar img{width:42px;height:36px}.scheme-app .scheme-navbar .text-base{font-size:13px}.scheme-app .scheme-navbar .text-\[11px\]{font-size:9px}.scheme-app .gis-survey-page{overflow-x:clip}.scheme-app .gis-survey-page table{min-width:680px}.scheme-app .gis-survey-page .gis-workspace-layout{padding-inline:10px}.scheme-app .gis-survey-page table th,.scheme-app .gis-survey-page table td{padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Departmental portal: user type screen and home tiles */
+.portal { color: #16263d; }
+.portal-gate { min-height: 100vh; background: #f0f3f7; padding: 24px 16px; }
+.portal-gate > * , .portal-home { max-width: 960px; margin-inline: auto; }
+.portal .portal-head { background: #17365d; color: #fff; padding: 20px; border-radius: 6px; border-bottom: 4px solid #c99a2e; }
+.portal .portal-head h1 { color: #fff; font-size: 1.4rem; font-weight: 700; }
+.portal .portal-head p { color: #dbe5f2; font-size: .875rem; margin-top: 4px; }
+.portal h2 { color: #16263d; font-size: 1rem; font-weight: 700; margin: 22px auto 10px; }
+.portal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.portal .portal-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 116px; padding: 14px; text-align: left; background: #fff; border: 1px solid #cdd6e2; border-radius: 6px; color: #17365d; }
+.portal .portal-tile:hover { border-color: #17365d; }
+.portal .portal-tile:focus-visible { outline: 3px solid #c99a2e; outline-offset: 2px; }
+.portal .portal-tile svg { width: 24px; height: 24px; }
+.portal .portal-tile span { color: #56657a; font-size: .8rem; }
+.portal .portal-error { margin-bottom: 10px; color: #9b1c1c; font-size: .875rem; }
+.portal .portal-link { display: block; margin-top: 16px; color: #17365d; text-decoration: underline; }
+.portal .portal-ulb { min-height: 52px; justify-content: center; font-weight: 700; }

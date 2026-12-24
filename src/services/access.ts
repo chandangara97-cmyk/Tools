@@ -105,10 +105,6 @@ export function startTab(
 ): Tab | 'menu' {
   const t = allowedTabs(role, head, isSuper);
   if (isSearchOnly(role, isSuper) && t.includes('search')) return 'search';
-  // Admin and cashier land straight on the funds dashboard (charts of the current position)
-  if ((isSuper || role === 'admin' || role === 'cashier') && t.includes('dashboard')) return 'dashboard';
-  if (t.length !== 1) return 'menu';
-  return t[0] !== 'collection' || (!isSuper && role === 'supervisor' && head)
-    ? t[0]
-    : 'menu';
+  // every other login starts on the home screen of its permitted applications
+  return t.length === 1 && t[0] !== 'collection' ? t[0] : 'menu';
 }

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useStepBack, readStep } from '../hooks/useStepBack';
 import { PropertyUnit, unitList, unitsToRecord, nextUnitId } from '../services/units';
 import townsJson from '../data/townsData.json';
+import ulbs from '../data/himachalUlbs.json';
 import { cloudWatchProperties, cloudFetchPhotos } from '../firebase';
 import { useAuth, canWriteSurvey, canDeleteSurvey } from '../services/auth';
 import { allocatePropertyId, prefetchIdBlock, hnoDupKey, upnDupKey } from '../services/ids';
@@ -76,7 +77,12 @@ import {
 } from 'lucide-react';
 
 // Towns are keyed by NAME ("Bhota"), so cloud data is saved under the town name.
-const TOWNS_MAP: Record<string, TownData> = rekeyTowns(townsJson as unknown as Record<string, TownData>);
+// every ULB of Himachal can be opened; ward boundaries appear once that ULB's data is loaded
+const TOWNS_MAP: Record<string, TownData> = {
+  ...Object.fromEntries(Object.entries(ulbs as Record<string, string[]>).flatMap(([district, names]) =>
+    names.map((n) => [townSlug(n), { n, district, w: [] }]))),
+  ...rekeyTowns(townsJson as unknown as Record<string, TownData>),
+};
 
 const GisPropertySurveyInner: React.FC = () => {
   // Active Survey Sub-Tab
@@ -102,7 +108,7 @@ const GisPropertySurveyInner: React.FC = () => {
   const tabNav = useStepBack('gisTab', stepKey(activeTab, billHead), applyStep, landingKey, ['cpage', 'csel', 'duesPid', 'srchPick']);
   const openTab = (t: Tab | 'menu', h?: HeadId | null) => tabNav.go(stepKey(t, h === undefined ? billHead : h));
   // A ULB login is locked to its own town; only the platform owner ("*") can pick any ULB.
-  const [selectedTownKey, setSelectedTownKey] = useState<string>(isSuper || !ulb ? townSlug('Hamirpur') : ulb);
+  const [selectedTownKey, setSelectedTownKey] = useState<string>(isSuper || !ulb ? sessionStorage.getItem('chosen_ulb') || townSlug('Hamirpur') : ulb);
   const [wardNo, setWardNo] = useState<string>('1');
   const [townSearch, setTownSearch] = useState<string>('');
   const townHeads = useTownHeads(selectedTownKey);
@@ -1030,15 +1036,15 @@ const GisPropertySurveyInner: React.FC = () => {
           onOpenConflict={(id) => { const r = records.find(x => x.id === id); if (r) handleEditRecord(r); }}
         />
         )}
-        <div className={!searchOnly ? 'gis-workspace-layout' : 'min-w-0'}>
-        {!searchOnly && (
+        <div className={!searchOnly && activeTab !== 'menu' ? 'gis-workspace-layout' : 'min-w-0'}>
+        {!searchOnly && activeTab !== 'menu' && (
           <aside className="gis-sidebar" aria-label="Modules">
             <div className="gis-sidebar-town"><MapPin className="w-4 h-4" /> {currentTown.n}</div>
             <nav className="gis-sidebar-nav">
               {!singleDest && (
                 <button type="button" onClick={() => openTab('menu', null)} className={`gis-sidebar-link ${activeTab === 'menu' ? 'is-active' : ''}`}>Home</button>
               )}
-              {MODULES.map(([group, ids]) => {
+              {MODULES.filter(([, ids]) => ids.includes(activeTab as Tab)).map(([group, ids]) => {
                 const shown = ids.filter((t) => tabs.includes(t));
                 if (!shown.length) return null;
                 return (
@@ -1064,7 +1070,7 @@ const GisPropertySurveyInner: React.FC = () => {
         {activeTab === 'menu' && (
           <WorkMenu townName={currentTown.n} tabs={tabs} bills={bills} onChoose={choose} />
         )}
-        {activeTab === 'dashboard' && <GisOverview records={records} onOpen={(t) => openTab(t, null)} />}
+        {activeTab === 'dashboard' && <GisOverview key={selectedTownKey} townKey={selectedTownKey} wards={currentTown.w} records={records} onOpen={(t) => openTab(t, null)} />}
         {activeTab === 'dashboard' && (
           <FundsDashboard townKey={selectedTownKey} townName={currentTown.n} records={records} heads={bills} tabs={tabs} onOpen={(t) => openTab(t, null)} />
         )}

@@ -3,13 +3,12 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { onValue, ref } from 'firebase/database';
 import { db } from '../firebase';
-import towns from '../data/townsData.json';
 import type { PropertyRecord } from '../utils/gisUtils';
 import type { Tab } from '../services/access';
 
 const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 
-export const GisOverview: React.FC<{ records: PropertyRecord[]; onOpen: (t: Tab) => void }> = ({ records, onOpen }) => {
+export const GisOverview: React.FC<{ townKey: string; wards: any[]; records: PropertyRecord[]; onOpen: (t: Tab) => void }> = ({ townKey, wards, records, onOpen }) => {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const dots = useRef(L.layerGroup());
@@ -17,7 +16,7 @@ export const GisOverview: React.FC<{ records: PropertyRecord[]; onOpen: (t: Tab)
   const [q, setQ] = useState('');
   const [pick, setPick] = useState<PropertyRecord | null>(null);
 
-  useEffect(() => onValue(ref(db, 'ledger/Hamirpur'), (s) => {
+  useEffect(() => onValue(ref(db, `ledger/${townKey}`), (s) => {
     const out: Record<string, number> = {};
     for (const [key, es] of Object.entries<any>(s.val() || {})) {
       const bits = key.split('~');
@@ -29,14 +28,14 @@ export const GisOverview: React.FC<{ records: PropertyRecord[]; onOpen: (t: Tab)
       }
     }
     setDue(out);
-  }), []);
+  }), [townKey]);
 
   useEffect(() => {
     const m = L.map(box.current!, { preferCanvas: true });
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Imagery © Esri', maxZoom: 19 }).addTo(m);
-    const wards = Object.values(towns as any)[0] as any;
-    const edge = L.featureGroup(wards.w.map((w: any) => L.polygon(w.rings.map((r: any) => r.map((p: number[]) => [p[1], p[0]])), { color: '#fff', weight: 2, fill: false, interactive: false }))).addTo(m);
-    m.fitBounds(edge.getBounds());
+    const edge = L.featureGroup(wards.map((w: any) => L.polygon(w.rings.map((r: any) => r.map((p: number[]) => [p[1], p[0]])), { color: '#fff', weight: 2, fill: false, interactive: false }))).addTo(m);
+    if (wards.length) m.fitBounds(edge.getBounds());
+    else m.setView([31.8, 77.2], 8); // no boundaries yet: show Himachal
     dots.current.addTo(m);
     map.current = m;
     return () => { m.remove(); };

@@ -109,14 +109,14 @@ test('rules: interest counts only when approved and a rate is set', () => {
   eq([rulesApproved(S), rulesApproved(placeholderSettings()), rulesApproved({ ...S, interestPctPerMonth: null }), rulesApproved(undefined)], [true, false, false, false]);
 });
 
-test('landing: a cashier opens straight on the funds dashboard', () => eq(startTab('cashier', null, false), 'dashboard'));
-test('landing: a cashier tied to one head also lands on the funds dashboard', () => eq(startTab('cashier', 'water', false), 'dashboard'));
+test('landing: a cashier opens on the home screen', () => eq(startTab('cashier', null, false), 'menu'));
+test('landing: a cashier tied to one head also lands on the home screen', () => eq(startTab('cashier', 'water', false), 'menu'));
 test('landing: admin and the platform owner land on the funds dashboard; other roles keep their usual start', () => {
-  eq(startTab('admin', null, false), 'dashboard'); eq(startTab('admin', null, true), 'dashboard');
+  eq(startTab('admin', null, false), 'menu'); eq(startTab('admin', null, true), 'menu');
   eq(startTab('surveyor', null, false), 'menu'); eq(startTab('monitor', null, false), 'menu');
   eq(startTab('supervisor', null, false), 'menu'); eq(startTab('assessor', null, false), 'menu'); eq(startTab(null, null, false), 'menu');
 });
-test('landing: the owner is never forced to the search page', () => eq(startTab('cashier', null, true), 'dashboard'));
+test('landing: the owner is never forced to the search page', () => eq(startTab('cashier', null, true), 'menu'));
 test('access: cashier may open dashboard, search, collection and notices; general public search only', () => {
   eq(allowedTabs('cashier', null, false), ['dashboard', 'search', 'collection', 'notices']); eq(allowedTabs('cashier', 'water', false), ['dashboard', 'search', 'collection', 'notices']); eq(allowedTabs('public', null, false), ['search']);
 });

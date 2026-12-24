@@ -3,6 +3,7 @@ import { Smartphone, Lock, LogOut, Wrench, Command, ChevronDown } from 'lucide-r
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { useAuth } from '../services/auth';
 import { ChangePasswordButton } from './ChangePassword';
+import { askUserTypeAgain } from './UserTypeGate';
 import { DEMO_MODE } from '../config/demo';
 
 interface NavbarProps {
@@ -36,8 +37,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           <img src={`${import.meta.env.BASE_URL}logo-ce.png`} alt="C and E Consultancy" className="w-14 h-11 object-contain" />
           <span className="flex flex-col leading-tight">
-            <span className="text-base font-extrabold">Hamirpur GIS Survey</span>
-            <span className="text-[11px]">In collaboration with C and E Consultancy Pvt. Ltd., Bhatta Kufar, Shimla</span>
+            <span className="text-base font-extrabold">ULB Online Digital Platform</span>
+            <span className="text-[11px]">C and E Consultancy Pvt. Ltd., Bhatta Kufar, Shimla</span>
           </span>
         </button>
 
@@ -91,6 +92,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
             <ChevronDown className="w-3 h-3 text-slate-500" />
           </div>
+
+          <button type="button" onClick={askUserTypeAgain} className="rounded-xl border border-white/10 px-3 py-2.5 text-xs font-bold text-slate-300">
+            Change ULB / user
+          </button>
 
           {!DEMO_MODE && <ChangePasswordButton />}
 

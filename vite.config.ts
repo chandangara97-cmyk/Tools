@@ -15,8 +15,8 @@ export default defineConfig({
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg'],
       manifest: {
         id: base,
-        name: 'Scheme Hub 2026',
-        short_name: 'SchemeHub',
+        name: 'C&E ULB Online Digital Platform',
+        short_name: 'C&E ULB',
         description: 'Field survey and property tax tools for Himachal Pradesh: GIS property survey, assessment, collection, KML and Shapefile converters, and survey indices.',
         theme_color: '#141a36',
         background_color: '#0d1224',
