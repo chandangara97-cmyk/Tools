@@ -14,8 +14,8 @@ export const DEMO_MODE: boolean =
 export type DemoRole = 'admin' | 'supervisor' | 'surveyor' | 'assessor' | 'cashier' | 'monitor' | 'public';
 export interface DemoProfileT { role: DemoRole; ulb: string; head: string | null; }
 
-const KEY = 'demo_profile_v1';
-const DEFAULT: DemoProfileT = { role: 'admin', ulb: '*', head: null };
+const KEY = 'demo_profile_hamirpur';
+const DEFAULT: DemoProfileT = { role: 'admin', ulb: 'Hamirpur', head: null };
 
 /** Who the demo visitor is. Chosen with the on-screen switcher, or the address ?as=cashier&town=Bhota&head=garbage */
 export function getDemoProfile(): DemoProfileT {
@@ -23,7 +23,7 @@ export function getDemoProfile(): DemoProfileT {
     const q = new URLSearchParams(location.search);
     if (q.get('as')) {
       const role = q.get('as') as DemoRole;
-      const p = { role, ulb: q.get('town') || (role === 'admin' ? '*' : 'Bhota'), head: q.get('head') };
+      const p = { role, ulb: q.get('town') || 'Hamirpur', head: q.get('head') };
       localStorage.setItem(KEY, JSON.stringify(p));
       return p;
     }

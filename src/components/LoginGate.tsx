@@ -70,7 +70,7 @@ const DemoNoticeGate: React.FC<{ children: React.ReactNode }> = ({ children }) =
 
 export const LoginGate: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, role, ulb, loading, deviceBlock, signOut } = useAuth();
-  if (DEMO_MODE) return <DemoNoticeGate>{children}</DemoNoticeGate>; // demo: no sign-in page, no password; shows the notice first
+  if (DEMO_MODE) return <>{children}</>; // demo: no sign-in page, no password; shows the notice first
 
   useEffect(() => {
     if (loading || user) return;

@@ -7,6 +7,7 @@ const base = process.env.VITE_BASE || '/';
 
 export default defineConfig({
   base,
+  resolve: { alias: { 'firebase/database': '/src/services/localDb.ts' } },
   plugins: [
     react(),
     VitePWA({
@@ -47,7 +48,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json}'],
         // the Excel library is only used by the admin's Excel settings page (online); keep it out of every phone's offline download
-        globIgnores: ['**/exceljs*.js'],
+        globIgnores: ['**/exceljs*.js', 'data/**'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

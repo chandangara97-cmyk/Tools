@@ -34,7 +34,7 @@ export const DemoSwitcher: React.FC = () => {
           </label>
           <label className="block text-[10px] font-bold uppercase text-slate-400">Town
             <select className={sel} value={cur.ulb} onChange={(e) => apply({ ulb: e.target.value })}>
-              {cur.role === 'admin' && <option value="*">All towns (owner)</option>}
+              
               {towns.map((t) => <option key={t.slug} value={t.slug}>{t.name}</option>)}
             </select>
           </label>

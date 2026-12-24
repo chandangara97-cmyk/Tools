@@ -1,0 +1,7 @@
+.boot{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;background:#f4f8fd;color:#0b2a63}
+.boot p{animation:blink 1.2s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}
+body{background:#f4f8fd!important}
+.scheme-app .scheme-navbar{background:#fff!important;border-bottom:3px solid #0b2a63}
+.scheme-app .scheme-navbar, .scheme-app .scheme-navbar *{color:#0b2a63!important}
+.blink,.ping{animation:blink 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.blink,.ping,.boot p{animation:none}}

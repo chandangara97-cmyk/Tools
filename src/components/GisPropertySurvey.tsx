@@ -13,6 +13,7 @@ import { CollectionPanel } from './CollectionPanel';
 import { UnitsManager } from './UnitsManager';
 import { DemandCenter } from './DemandCenter';
 import { ReportsPanel } from './ReportsPanel';
+import { GisOverview } from './GisOverview';
 import { WorkMenu, BILL_NAME, Choice } from './WorkMenu';
 import { LiabilitySearch } from './LiabilitySearch';
 import { AdminDuesPage } from './AdminDuesPage';
@@ -101,7 +102,7 @@ const GisPropertySurveyInner: React.FC = () => {
   const tabNav = useStepBack('gisTab', stepKey(activeTab, billHead), applyStep, landingKey, ['cpage', 'csel', 'duesPid', 'srchPick']);
   const openTab = (t: Tab | 'menu', h?: HeadId | null) => tabNav.go(stepKey(t, h === undefined ? billHead : h));
   // A ULB login is locked to its own town; only the platform owner ("*") can pick any ULB.
-  const [selectedTownKey, setSelectedTownKey] = useState<string>(isSuper || !ulb ? townSlug('Bhota') : ulb);
+  const [selectedTownKey, setSelectedTownKey] = useState<string>(isSuper || !ulb ? townSlug('Hamirpur') : ulb);
   const [wardNo, setWardNo] = useState<string>('1');
   const [townSearch, setTownSearch] = useState<string>('');
   const townHeads = useTownHeads(selectedTownKey);
@@ -119,6 +120,12 @@ const GisPropertySurveyInner: React.FC = () => {
     search: 'Search dues', survey: 'Property survey', 'map-editor': 'Ward map', records: 'Property records', assessment: 'Assessment',
     collection: billHead ? BILL_NAME[billHead] : 'Collection', reports: 'Reports & notices', exports: 'GIS exports', dues: 'Pending dues', rules: 'Bill rules', excel: 'Excel settings', register: 'Register & bye-laws', units: 'Units in structures', demand: 'Demand centre', dashboard: 'Funds dashboard', notices: 'Dues notices',
   };
+  const MODULES: [string, Tab[]][] = [
+    ['Overview', ['dashboard', 'reports']],
+    ['Survey & GIS', ['survey', 'records', 'units', 'map-editor', 'exports']],
+    ['Revenue', ['assessment', 'demand', 'dues', 'collection', 'search', 'notices']],
+    ['Settings', ['rules', 'register', 'excel']],
+  ];
   const writable = canWriteSurvey(role);
   const deletable = canDeleteSurvey(role);
   const sync = useSyncState();
@@ -149,60 +156,7 @@ const GisPropertySurveyInner: React.FC = () => {
       const saved = localStorage.getItem('gis_survey_properties_v2');
       if (saved) return JSON.parse(saved);
     } catch (e) {}
-    return [
-      {
-        id: '1-0001',
-        town: 'Bhota',
-        ward: '1',
-        sur: 'Field Surveyor 01',
-        owner: 'Ramesh Chand Sharma',
-        hno: '14/B',
-        addr: 'Near Main Bazaar, Bhota',
-        use: 'Commercial',
-        occ: 'Owner-occupied',
-        str: 'RCC',
-        yr: '2016',
-        floors: [120, 115],
-        bu: 235,
-        land: 160,
-        act: 'General Kirana Store & Residence',
-        zone: 'A',
-        ncls: 'D',
-        tenant: '',
-        upn: 'HP-BHT-01-0014',
-        lat: '31.6115',
-        lng: '76.5635',
-        acc: '4.2',
-        rem: 'Ground floor retail, first floor residential',
-        date: '2026-10-12',
-      },
-      {
-        id: '1-0002',
-        town: 'Bhota',
-        ward: '1',
-        sur: 'Field Surveyor 01',
-        owner: 'Sunita Devi',
-        hno: '22',
-        addr: 'Ward 1 Link Road',
-        use: 'Residential',
-        occ: 'Owner-occupied',
-        str: 'RCC',
-        yr: '2020',
-        floors: [95, 90],
-        bu: 185,
-        land: 130,
-        act: '',
-        zone: 'A',
-        ncls: 'E',
-        tenant: '',
-        upn: 'HP-BHT-01-0022',
-        lat: '31.6122',
-        lng: '76.5645',
-        acc: '3.8',
-        rem: 'Two storey residential building',
-        date: '2026-10-13',
-      }
-    ];
+    return [];
   });
 
   // Current Form State
@@ -993,6 +947,15 @@ const GisPropertySurveyInner: React.FC = () => {
         .gis-sidebar-nav{padding:9px;display:grid;gap:4px}.gis-sidebar-link{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 9px;border:1px solid transparent;border-radius:12px;background:transparent;color:#526780;text-align:left;font-size:12px;font-weight:700}.gis-sidebar-link:hover{background:#f0f6ff;border-color:#dce9fb}.gis-sidebar-link.is-active{background:linear-gradient(100deg,#e7f0ff,#f3f8ff);border-color:#bcd4fa;color:#174ea6;box-shadow:inset 3px 0 #3979db}.gis-sidebar-icon{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:9px;background:#f0f5fb;color:#607d9c}.gis-sidebar-icon svg{width:17px;height:17px;stroke-width:2}.gis-sidebar-link.is-active .gis-sidebar-icon{background:#d5e6ff;color:#245bb0}.gis-sidebar-arrow{margin-left:auto;font-size:20px;color:#9aaec5}.gis-sidebar-back{display:flex;align-items:center;gap:8px;margin:3px 3px 2px;padding:10px;border-top:1px solid #e7eef6;color:#245ca7;font-size:12px;font-weight:800;text-align:left}.gis-sidebar-tip{display:flex;gap:8px;padding:13px 14px;background:#f5f9ff;border-top:1px solid #e1eaf5;color:#647b95;font-size:10px;line-height:1.5}.gis-sidebar-tip svg{flex:none;color:#3f80d8}.gis-sidebar-tip b{display:block;color:#294b70;font-size:11px;margin-bottom:2px}
         @media(max-width:900px){.gis-workspace-layout{grid-template-columns:minmax(0,1fr);gap:12px}.gis-sidebar{position:relative;top:auto}.gis-sidebar-heading{padding:12px 14px}.gis-sidebar-heading strong{font-size:14px}.gis-sidebar-nav{display:flex;overflow-x:auto;gap:6px;padding:8px}.gis-sidebar-link{flex:0 0 auto;width:auto;min-height:40px;padding:6px 9px}.gis-sidebar-link>span:nth-child(2){white-space:nowrap}.gis-sidebar-arrow,.gis-sidebar-tip{display:none}.gis-sidebar-back{flex:none;white-space:nowrap;border-top:0;border-left:1px solid #e7eef6;margin:0;padding:8px 10px}}
         @media(max-width:640px){ .gis-survey-page { overflow-x:hidden; } .gis-survey-page table { min-width:720px; } }
+        .gis-workspace-layout{grid-template-columns:230px minmax(0,1fr)}
+        .gis-sidebar{top:88px;max-height:calc(100vh - 100px);overflow-y:auto;background:#10213d;border:0;border-radius:14px}
+        .gis-sidebar-town{display:flex;gap:8px;align-items:center;padding:14px 16px;color:#fff;font-weight:800;border-bottom:1px solid #ffffff1f}
+        .gis-sidebar-group{display:grid;gap:2px}
+        .gis-sidebar-label{padding:12px 10px 4px;font-size:11px;font-weight:800;text-transform:uppercase;color:#8ea6c8}
+        .gis-survey-page .gis-sidebar-link{display:block;width:100%;text-align:left;min-height:36px;padding:7px 10px;border-radius:8px;color:#dbe7f7;background:transparent}
+        .gis-survey-page .gis-sidebar-link:hover{background:#ffffff14}
+        .gis-survey-page .gis-sidebar-link.is-active{background:#2f6fed;color:#fff}
+        @media(max-width:900px){.gis-workspace-layout{grid-template-columns:minmax(0,1fr)}.gis-sidebar{position:static;max-height:none}.gis-sidebar-town,.gis-sidebar-label{display:none}.gis-sidebar-nav,.gis-sidebar-group{display:flex;gap:4px}.gis-sidebar-nav{overflow-x:auto}.gis-survey-page .gis-sidebar-link{width:auto;white-space:nowrap}}
       `}</style>
       {/* Slim header: where you are, and a way back to the menu (not shown to search-only logins) */}
       {!searchOnly && (
@@ -1051,7 +1014,7 @@ const GisPropertySurveyInner: React.FC = () => {
       )}
 
       {/* Main Workspace Content */}
-      <div className={searchOnly ? 'w-full' : 'max-w-7xl mx-auto p-4 sm:p-6'}>
+      <div className={searchOnly ? 'w-full' : 'max-w-[1600px] mx-auto p-3 sm:p-5'}>
         {/* ==================================================== */}
         {/* TAB 1: PROPERTY SURVEY FORM */}
         {/* ==================================================== */}
@@ -1067,25 +1030,33 @@ const GisPropertySurveyInner: React.FC = () => {
           onOpenConflict={(id) => { const r = records.find(x => x.id === id); if (r) handleEditRecord(r); }}
         />
         )}
-        <div className={!searchOnly && activeTab !== 'menu' ? 'gis-workspace-layout' : 'min-w-0'}>
-        {!searchOnly && activeTab !== 'menu' && (
-          <aside className="gis-sidebar" aria-label="Section navigation">
-            <div className="gis-sidebar-heading">
-              <span className="gis-sidebar-kicker">WORKSPACE</span>
-              <strong>Navigate sections</strong>
-              <span className="gis-sidebar-town"><MapPin className="w-3.5 h-3.5" /> {currentTown.n}</span>
-            </div>
+        <div className={!searchOnly ? 'gis-workspace-layout' : 'min-w-0'}>
+        {!searchOnly && (
+          <aside className="gis-sidebar" aria-label="Modules">
+            <div className="gis-sidebar-town"><MapPin className="w-4 h-4" /> {currentTown.n}</div>
             <nav className="gis-sidebar-nav">
-              {tabs.map((tab) => {
-                const title = tab === 'collection' ? (billHead ? BILL_NAME[billHead] : 'Collection') : PAGE_TITLE[tab];
-                const icon = tab === 'dashboard' ? <BarChart3 /> : tab === 'notices' ? <BellRing /> : tab === 'search' ? <Compass /> : tab === 'survey' ? <PenTool /> : tab === 'map-editor' ? <Layers /> : tab === 'records' ? <Building2 /> : tab === 'assessment' ? <FileCheck /> : tab === 'collection' ? <Receipt /> : tab === 'reports' ? <FileSpreadsheet /> : tab === 'exports' ? <Download /> : tab === 'dues' ? <Wallet /> : tab === 'rules' ? <Info /> : tab === 'excel' ? <FileSpreadsheet /> : tab === 'register' ? <Landmark /> : tab === 'units' ? <Building2 /> : <Database />;
-                return <button key={tab} type="button" onClick={() => openTab(tab, tab === 'collection' ? billHead : null)} className={`gis-sidebar-link ${activeTab === tab ? 'is-active' : ''}`} aria-current={activeTab === tab ? 'page' : undefined}>
-                  <span className="gis-sidebar-icon">{icon}</span><span>{title}</span><span className="gis-sidebar-arrow">›</span>
-                </button>;
+              {!singleDest && (
+                <button type="button" onClick={() => openTab('menu', null)} className={`gis-sidebar-link ${activeTab === 'menu' ? 'is-active' : ''}`}>Home</button>
+              )}
+              {MODULES.map(([group, ids]) => {
+                const shown = ids.filter((t) => tabs.includes(t));
+                if (!shown.length) return null;
+                return (
+                  <div key={group} className="gis-sidebar-group">
+                    <span className="gis-sidebar-label">{group}</span>
+                    {shown.flatMap((tab) => (tab === 'collection' ? bills : [null]).map((h) => {
+                      const on = activeTab === tab && (!h || billHead === h);
+                      return (
+                        <button key={`${tab}:${h ?? ''}`} type="button" onClick={() => openTab(tab, h)}
+                          aria-current={on ? 'page' : undefined} className={`gis-sidebar-link ${on ? 'is-active' : ''}`}>
+                          {h ? `Collect: ${BILL_NAME[h]}` : PAGE_TITLE[tab]}
+                        </button>
+                      );
+                    }))}
+                  </div>
+                );
               })}
-              {!singleDest && <button type="button" onClick={() => openTab('menu', null)} className="gis-sidebar-back"><ArrowLeft className="w-4 h-4" /> All sections</button>}
             </nav>
-            <div className="gis-sidebar-tip"><Sparkles className="w-4 h-4" /><span><b>Quick tip</b>Choose one section at a time. Your town selection stays in place as you move around.</span></div>
           </aside>
         )}
         <div className="min-w-0">
@@ -1093,6 +1064,7 @@ const GisPropertySurveyInner: React.FC = () => {
         {activeTab === 'menu' && (
           <WorkMenu townName={currentTown.n} tabs={tabs} bills={bills} onChoose={choose} />
         )}
+        {activeTab === 'dashboard' && <GisOverview records={records} onOpen={(t) => openTab(t, null)} />}
         {activeTab === 'dashboard' && (
           <FundsDashboard townKey={selectedTownKey} townName={currentTown.n} records={records} heads={bills} tabs={tabs} onOpen={(t) => openTab(t, null)} />
         )}

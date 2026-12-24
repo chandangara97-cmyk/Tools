@@ -34,16 +34,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-3 text-left rounded-xl focus:outline-none shrink-0"
           aria-label="Go to Scheme Hub home"
         >
-          <span className="hub-brand-mark w-10 h-10 rounded-2xl flex items-center justify-center text-white shrink-0">
-            <Command className="w-5 h-5" strokeWidth={2.4} />
-          </span>
+          <img src={`${import.meta.env.BASE_URL}logo-ce.png`} alt="C and E Consultancy" className="w-14 h-11 object-contain" />
           <span className="flex flex-col leading-tight">
-            <span className="hub-brand-name text-[15px] sm:text-base font-extrabold tracking-tight">
-              Scheme Hub <span className="text-cyan-300">2026</span>
-            </span>
-            <span className="hub-brand-subtitle text-[10px] uppercase tracking-[.19em] mt-1">
-              Civic operations platform
-            </span>
+            <span className="text-base font-extrabold">Hamirpur GIS Survey</span>
+            <span className="text-[11px]">In collaboration with C and E Consultancy Pvt. Ltd., Bhatta Kufar, Shimla</span>
           </span>
         </button>
 
